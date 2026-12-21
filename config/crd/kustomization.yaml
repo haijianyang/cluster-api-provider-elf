@@ -1,5 +1,6 @@
 commonLabels:
   cluster.x-k8s.io/v1beta1: v1beta1
+  cluster.x-k8s.io/v1beta2: v1beta2
 
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
@@ -15,9 +16,9 @@ resources:
 patchesStrategicMerge:
 # [WEBHOOK] To enable webhook, uncomment all the sections with [WEBHOOK] prefix.
 # patches here are for enabling the conversion webhook for each CRD
-#- patches/webhook_in_elfclusters.yaml
-#- patches/webhook_in_elfmachines.yaml
-#- patches/webhook_in_elfmachinetemplates.yaml
+- patches/webhook_in_elfclusters.yaml
+- patches/webhook_in_elfmachines.yaml
+- patches/webhook_in_elfmachinetemplates.yaml
 #+kubebuilder:scaffold:crdkustomizewebhookpatch
 
 # [CERTMANAGER] To enable webhook, uncomment all the sections with [CERTMANAGER] prefix.

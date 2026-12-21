@@ -41,7 +41,7 @@ import (
 	"k8s.io/apimachinery/pkg/util/wait"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	capev1 "github.com/smartxworks/cluster-api-provider-elf/api/v1beta1"
+	capev1 "github.com/smartxworks/cluster-api-provider-elf/api/v1beta2"
 	"github.com/smartxworks/cluster-api-provider-elf/pkg/cloudtower"
 	"github.com/smartxworks/cluster-api-provider-elf/pkg/config"
 	annotationsutil "github.com/smartxworks/cluster-api-provider-elf/pkg/util/annotations"

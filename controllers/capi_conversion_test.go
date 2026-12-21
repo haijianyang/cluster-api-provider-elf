@@ -26,7 +26,8 @@ import (
 	capiv1 "sigs.k8s.io/cluster-api/api/core/v1beta2"
 	"sigs.k8s.io/controller-runtime/pkg/client"
 
-	capev1 "github.com/smartxworks/cluster-api-provider-elf/api/v1beta1"
+	capev1beta1 "github.com/smartxworks/cluster-api-provider-elf/api/v1beta1"
+	capev1 "github.com/smartxworks/cluster-api-provider-elf/api/v1beta2"
 	"github.com/smartxworks/cluster-api-provider-elf/test/fake"
 )
 
@@ -51,7 +52,7 @@ func TestCAPIV1Beta1Conversion(t *testing.T) {
 		g.Expect(testEnv.Patch(t.Context(), legacy, patch)).To(gomega.Succeed())
 		g.Expect(testEnv.GetAPIReader().Get(t.Context(), client.ObjectKeyFromObject(cluster), cluster)).To(gomega.Succeed())
 		g.Expect(cluster.Spec.ControlPlaneEndpoint.Host).To(gomega.Equal("192.0.2.1"))
-		g.Expect(cluster.Spec.InfrastructureRef.APIGroup).To(gomega.Equal(capev1.GroupVersion.Group))
+		g.Expect(cluster.Spec.InfrastructureRef.APIGroup).To(gomega.Equal(capev1beta1.GroupVersion.Group))
 	})
 
 	t.Run("KubeadmControlPlane preserves template references across versions", func(t *testing.T) {
@@ -60,7 +61,7 @@ func TestCAPIV1Beta1Conversion(t *testing.T) {
 		kcp.Spec.Version = "v1.36.0"
 		kcp.Spec.Replicas = ptr.To[int32](1)
 		kcp.Spec.MachineTemplate.Spec.InfrastructureRef = capiv1.ContractVersionedObjectReference{
-			APIGroup: capev1.GroupVersion.Group,
+			APIGroup: capev1beta1.GroupVersion.Group,
 			Kind:     "ElfMachineTemplate",
 			Name:     "conversion-test-template",
 		}
@@ -79,6 +80,6 @@ func TestCAPIV1Beta1Conversion(t *testing.T) {
 		g.Expect(testEnv.Patch(t.Context(), legacy, patch)).To(gomega.Succeed())
 		g.Expect(testEnv.GetAPIReader().Get(t.Context(), client.ObjectKeyFromObject(kcp), kcp)).To(gomega.Succeed())
 		g.Expect(kcp.Spec.Replicas).To(gomega.HaveValue(gomega.Equal(int32(3))))
-		g.Expect(kcp.Spec.MachineTemplate.Spec.InfrastructureRef.APIGroup).To(gomega.Equal(capev1.GroupVersion.Group))
+		g.Expect(kcp.Spec.MachineTemplate.Spec.InfrastructureRef.APIGroup).To(gomega.Equal(capev1beta1.GroupVersion.Group))
 	})
 }
